@@ -1,0 +1,12 @@
+# Offline TV1 pilot only. No ports, databases, or real payment services.
+services:
+  tv1-check:
+    build: .
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

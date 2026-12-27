@@ -1,0 +1,5 @@
+# Direct dependencies tested with Python 3.13.5 in the authoring sandbox.
+# Revalidate/pin transitive dependencies on the target Python 3.12 lab.
+jsonschema==4.26.0
+pytest==9.0.2
+PyYAML==6.0.3

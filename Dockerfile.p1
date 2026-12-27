@@ -1,0 +1,8 @@
+# P1-only lab runtime. Build only after the Python base image is authorized locally.
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+WORKDIR /p1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY tv1/__init__.py tv1/contracts.py ./tv1/
+COPY tv1/agent/__init__.py tv1/agent/simulator.py tv1/agent/worker.py ./tv1/agent/
+USER 10001:10001
+ENTRYPOINT ["python", "-B", "-E", "-m", "tv1.agent.worker"]
