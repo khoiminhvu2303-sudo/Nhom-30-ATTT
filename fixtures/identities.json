@@ -1,0 +1,20 @@
+{
+  "M01": {
+    "role": "maker",
+    "unit_id": "LAB01"
+  },
+  "M02": {
+    "role": "maker",
+    "unit_id": "LAB02"
+  },
+  "CHECKER01": {
+    "role": "checker",
+    "unit_id": "LAB01"
+  },
+  "ADMIN01": {
+    "role": "admin"
+  },
+  "AUDITOR01": {
+    "role": "auditor"
+  }
+}

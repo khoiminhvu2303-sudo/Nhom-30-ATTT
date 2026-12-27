@@ -1,0 +1,17 @@
+[
+  {
+    "test_id": "G3-T01",
+    "description": "Hai key khác nhau cùng HD001; kiểm unique kết quả theo hóa đơn nếu được duyệt",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "G3-T02",
+    "description": "Snapshot cũ; API dùng policy mới",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "G3-T03",
+    "description": "Timeout, giới hạn tải, telemetry lỗi",
+    "formal_status": "NOT_RUN"
+  }
+]

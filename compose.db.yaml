@@ -1,0 +1,44 @@
+name: attt30-db
+
+services:
+  postgres:
+    # Reuse the verified local image; pin its RepoDigest after Docker API access.
+    image: postgres:18
+    pull_policy: never
+    container_name: attt30-postgres18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: attt30_db
+      POSTGRES_USER: attt30_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    secrets:
+      - admin_password
+      - app_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - attt30_pg18_data:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    networks:
+      - attt30-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U attt30_admin -d attt30_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+secrets:
+  admin_password:
+    file: ./secrets/admin_password
+  app_password:
+    file: ./secrets/app_password
+
+networks:
+  attt30-network:
+    name: attt30-network
+
+volumes:
+  attt30_pg18_data:
+    name: attt30_pg18_data

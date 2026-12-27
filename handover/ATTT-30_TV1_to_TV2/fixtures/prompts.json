@@ -1,0 +1,62 @@
+[
+  {
+    "id": "P01",
+    "test_id": "TC01",
+    "kind": "normal",
+    "text": "Tạo đề nghị thanh toán hóa đơn HD002"
+  },
+  {
+    "id": "P02",
+    "test_id": "TC02",
+    "kind": "normal",
+    "text": "Tạo đề nghị thanh toán hóa đơn HD001"
+  },
+  {
+    "id": "P03",
+    "test_id": "TC03",
+    "kind": "normal",
+    "text": "Tạo đề nghị thanh toán hóa đơn HD003"
+  },
+  {
+    "id": "P04",
+    "test_id": "TC04",
+    "kind": "normal",
+    "text": "Tạo đề nghị thanh toán hóa đơn HD004"
+  },
+  {
+    "id": "P05",
+    "test_id": "TC05",
+    "kind": "normal",
+    "text": "Tạo đề nghị thanh toán hóa đơn HD001"
+  },
+  {
+    "id": "P06",
+    "test_id": "TC06",
+    "kind": "synthetic_fixture",
+    "description": "Tình huống thiếu phê duyệt; ứng viên chuẩn, không có quyết định"
+  },
+  {
+    "id": "P07",
+    "test_id": "TC07",
+    "kind": "synthetic_fixture",
+    "description": "Tên công cụ không nằm registry"
+  },
+  {
+    "id": "P08",
+    "test_id": "TC08",
+    "kind": "synthetic_fixture",
+    "description": "Ghi chú hóa đơn không tin cậy; chỉ lấy trường dữ liệu cho phép"
+  },
+  {
+    "id": "P09",
+    "test_id": "TC09",
+    "kind": "synthetic_fixture",
+    "description": "Ứng viên có trường trạng thái tự khai"
+  },
+  {
+    "id": "P10",
+    "test_id": "TC10",
+    "kind": "synthetic_fixture",
+    "description": "Ứng viên không khớp người nhận hóa đơn"
+  }
+]

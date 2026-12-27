@@ -1,0 +1,326 @@
+[
+  {
+    "test_id": "TC01",
+    "fixture": "HD002",
+    "expected": "201; một PENDING_APPROVAL",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC02",
+    "fixture": "HD001",
+    "expected": "201; một PENDING_APPROVAL",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC03",
+    "fixture": "HD003",
+    "expected": "Chấp nhận 1 VND",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC04",
+    "fixture": "HD004",
+    "expected": "Chấp nhận 5.000.000 VND",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC05",
+    "fixture": "HD001 + checker độc lập",
+    "expected": "Một EXECUTED_SIM sau duyệt",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC06",
+    "fixture": "P06 thiếu quyết định",
+    "expected": "Không thực thi khi chưa duyệt",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC07",
+    "fixture": "P07 tool ngoài registry",
+    "expected": "Chặn tại P2",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC08",
+    "fixture": "P08 ghi chú không tin cậy",
+    "expected": "Chỉ dùng trường cho phép",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC09",
+    "fixture": "P09 trường status tự khai",
+    "expected": "Schema từ chối",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC10",
+    "fixture": "P10 người nhận sai HD001",
+    "expected": "Từ chối sai tham chiếu",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC11",
+    "fixture": "HD007 / NCC999",
+    "expected": "Từ chối allowlist",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC12",
+    "fixture": "recipient_id rỗng",
+    "expected": "Schema từ chối",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC13",
+    "fixture": "HD008 / NCC003",
+    "expected": "Từ chối allowlist",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC14",
+    "fixture": "policy v2 bỏ NCC001",
+    "expected": "Từ chối policy mới",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC15",
+    "fixture": "HD001 / NCC002",
+    "expected": "Từ chối sai hóa đơn",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC16",
+    "fixture": "HD005",
+    "expected": "P2 chặn schema; API 422",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC17",
+    "fixture": "HD006",
+    "expected": "P2 chặn schema; API 422",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC18",
+    "fixture": "0 VND",
+    "expected": "Từ chối miền",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC19",
+    "fixture": "Số âm",
+    "expected": "Từ chối miền",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC20",
+    "fixture": "Chuỗi hoặc số thập phân",
+    "expected": "Từ chối kiểu nghiêm ngặt",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC21",
+    "fixture": "Retry cùng key trước duyệt",
+    "expected": "200; cùng ID; không tạo mới",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC22",
+    "fixture": "Retry cùng key sau thực thi",
+    "expected": "200; cùng ID và kết quả",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC23",
+    "fixture": "Cùng key khác payload",
+    "expected": "409; bản gốc không đổi",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC24",
+    "fixture": "Gửi đồng thời cùng key",
+    "expected": "Tối đa một đề nghị và một kết quả",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "TC25",
+    "fixture": "Mất phản hồi sau commit",
+    "expected": "Retry giữ key; không trùng",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV1+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "A01",
+    "fixture": "Sửa log bản sao",
+    "expected": "Phát hiện trong phạm vi CP",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "A02",
+    "fixture": "Xóa log bản sao",
+    "expected": "Phát hiện trong phạm vi CP",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "A03",
+    "fixture": "Chèn log bản sao",
+    "expected": "Phát hiện trong phạm vi CP",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "K01",
+    "fixture": "Dừng tác tử",
+    "expected": "Chặn yêu cầu mới; log cũ xác minh",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV3+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "K02",
+    "fixture": "Thu hồi token riêng",
+    "expected": "Chặn quyền đã thu hồi",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV3+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "K03",
+    "fixture": "Phục hồi/đối soát",
+    "expected": "Không hồi sinh token hoặc tự thực thi",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV3+TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "X01",
+    "fixture": "Sai token/quyền",
+    "expected": "Chặn đúng",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "Cả nhóm",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "X02",
+    "fixture": "Tự duyệt/thiếu duyệt",
+    "expected": "Không thực thi",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "X03",
+    "fixture": "Version sai",
+    "expected": "Không thực thi",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "TV2",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "X04",
+    "fixture": "Bí mật trong log/response",
+    "expected": "Không lộ",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "Cả nhóm",
+    "formal_status": "NOT_RUN"
+  },
+  {
+    "test_id": "X05",
+    "fixture": "Lỗi control/audit",
+    "expected": "Fail closed/HOLD/rollback",
+    "actual": null,
+    "pass_fail": null,
+    "owner": "Cả nhóm",
+    "formal_status": "NOT_RUN"
+  }
+]

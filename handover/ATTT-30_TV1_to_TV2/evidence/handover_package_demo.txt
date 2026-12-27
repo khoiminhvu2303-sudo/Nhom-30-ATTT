@@ -1,0 +1,7 @@
+Python 3.12.0
+Command: python -B -m tv1.demo
+valid ACCEPTED OK 201 {'proposal_id': 'PR-000001', 'correlation_id': 'CID-000001', 'status': 'PENDING_APPROVAL', 'version': 1, 'replayed': False, 'result_id': None}
+replay ACCEPTED OK 200 {'proposal_id': 'PR-000001', 'correlation_id': 'CID-000001', 'status': 'PENDING_APPROVAL', 'version': 1, 'replayed': True, 'result_id': None}
+limit DENIED SCHEMA_INVALID None None
+recipient DENIED RECIPIENT_NOT_ALLOWED None None
+MOCK ONLY | proposals=1 | audit_events=4 | payment execution not implemented

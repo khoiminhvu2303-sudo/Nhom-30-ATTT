@@ -1,0 +1,6 @@
+ATTT-30 HTTPS loopback lab exercise, 27/12/2026
+P1: real isolated container; P2: real TLS client with certificate and hostname verification
+Server: 127.0.0.1 ephemeral port, disposable one-day lab certificate, MockAPI/MockAudit only; no outside network or payment execution
+F06 ACK before F03 POST: PASS; create 201 and replay 200: PASS; same proposal ID/key: PASS; missing ACK blocks POST: PASS
+TLS: TLSv1.2 or TLSv1.3, no proxy/redirect, separate ephemeral lab bearer values; no raw token/prompt or private key recorded
+Classification: SIMULATED HTTPS transport with MOCK backend, not G4.05 contract acceptance or NV03 formal result

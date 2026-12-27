@@ -1,0 +1,8 @@
+{
+  "proposal_id": "PR-000001",
+  "correlation_id": "CID-000001",
+  "status": "PENDING_APPROVAL",
+  "version": 1,
+  "replayed": false,
+  "result_id": null
+}

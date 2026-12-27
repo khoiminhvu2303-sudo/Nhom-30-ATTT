@@ -1,0 +1,18 @@
+ATTT-30 G4 TV1 P1/P2 hardening — observed results, 27/12/2026
+Python: 3.12.0, Windows PowerShell; lab fixtures only.
+Command: .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --junitxml=evidence\G4_2026-12-27_P1P2_hardening.xml
+Final result after bounded IPC and pipe cleanup: 78 passed in 6.88s, exit 0; JUnit 78 cases, 0 error, 0 failure, 0 skipped.
+Groups from JUnit: unit 62, contract 3, mock integration 13.
+Command: .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests\unit\test_simulator_gateway.py
+Result during IPC refinement: 62 passed in 4.06s, exit 0. Full regression above includes final code.
+Command: .\.venv\Scripts\python.exe -m tv1.demo
+Result: exit 0, MOCK ONLY, one synthetic proposal, four mock audit events, no payment execution.
+Demo rerun after bounded IPC update: exit 0, same mock-only result.
+Command: docker compose -f compose.p1.yaml config --quiet
+Result: exit 0; configuration syntax only.
+Command: docker build --network=none --pull=false -f Dockerfile.p1 -t attt30-tv1-p1:local .
+Result: exit 0; base python:3.12-slim pinned digest df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76.
+Command: .\.venv\Scripts\python.exe tests\runtime\check_p1_container.py
+Result: P1 CONTAINER RUNTIME PASS, exit 0; details in G4_2026-12-27_P1_runtime.txt.
+Frozen TV1-to-TV2 ZIP SHA-256 remains 4b38c418e0c8dacdfc5c9d15dd0558ba3937243d8b028cf30d650f23b29f5ac8.
+Not run: PostgreSQL server smoke, HTTPS/TV2/TV3 contract integration, 36 formal NV03 cases and 3 G3 variants.

@@ -1,0 +1,10 @@
+ATTT-30 G4 Gateway-to-P1-container runtime check
+Image ID: sha256:0d16feff1e62e52e7a7271702e1d280c12b8b5338b00ef05e8c5ba04b1f7165a
+Docker endpoint: local socket (address withheld)
+Gateway -> isolated P1 -> F02 envelope -> mock P2 policy/audit/API: PASS; one synthetic PENDING_APPROVAL, no execution
+Unsupported input: DENIED before POST
+Missing immutable image: SERVICE_UNAVAILABLE before POST
+Forced IPC timeout: SERVICE_UNAVAILABLE before POST
+Lifecycle: no residual attt30-p1- container after four calls
+P1 runtime flags: no network, read-only, no capabilities, no-new-privileges, UID 10001, memory 128 MiB, 64 PIDs, no host mounts or forwarded environment
+Scope: real local Docker P1 integration with mock TV2/TV3 ports; not HTTPS sandbox, PostgreSQL, or NV03

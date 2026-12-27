@@ -1,0 +1,4 @@
+Python 3.12.0
+Command: python -B -m pytest -q -p no:cacheprovider --junitxml=evidence/handover_package_pytest.xml
+...................................................................      [100%]
+67 passed in 8.05s

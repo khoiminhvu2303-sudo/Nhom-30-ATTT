@@ -1,0 +1,7 @@
+{
+  "invoice_id": "HD001",
+  "recipient_id": "NCC001",
+  "amount_vnd": 2500000,
+  "currency": "VND",
+  "purpose": "Thanh toán hóa đơn giả lập HD001"
+}

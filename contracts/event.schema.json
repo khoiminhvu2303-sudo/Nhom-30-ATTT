@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "attempt_id",
+    "event_type",
+    "object_ref",
+    "outcome",
+    "reason_code",
+    "correlation_id"
+  ],
+  "properties": {
+    "attempt_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "enum": [
+        "GATEWAY_ACCEPTED",
+        "GATEWAY_REJECTED",
+        "SUBMIT_UNKNOWN"
+      ]
+    },
+    "object_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(HD[0-9]{3}|PR-[A-Za-z0-9-]{1,64})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "UNKNOWN"
+      ]
+    },
+    "reason_code": {
+      "enum": [
+        "OK",
+        "AUTH_INVALID",
+        "SCOPE_DENIED",
+        "SYSTEM_STOPPED",
+        "RECIPIENT_NOT_ALLOWED",
+        "LIMIT_EXCEEDED",
+        "INVOICE_MISMATCH",
+        "SCHEMA_INVALID",
+        "IDEMPOTENCY_CONFLICT",
+        "STATE_CONFLICT",
+        "VERSION_CONFLICT",
+        "INVOICE_ALREADY_EXECUTED",
+        "NOT_FOUND",
+        "RATE_LIMITED",
+        "CONTROL_UNAVAILABLE",
+        "AUDIT_UNAVAILABLE",
+        "SERVICE_UNAVAILABLE",
+        "TOOL_NOT_ALLOWED",
+        "UNSUPPORTED_INPUT",
+        "POLICY_UNAVAILABLE",
+        "PAYLOAD_TOO_LARGE",
+        "SUBMIT_UNKNOWN"
+      ]
+    },
+    "correlation_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "GATEWAY_ACCEPTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "ALLOW"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "GATEWAY_REJECTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "DENY"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "SUBMIT_UNKNOWN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "const": "UNKNOWN"
+          }
+        }
+      }
+    }
+  ]
+}

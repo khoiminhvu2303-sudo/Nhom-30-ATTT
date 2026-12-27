@@ -1,0 +1,9 @@
+ATTT-30 TV1→TV2 ZIP verification
+ZIP SHA-256: 4b38c418e0c8dacdfc5c9d15dd0558ba3937243d8b028cf30d650f23b29f5ac8
+ZIP entries: 52; manifest-covered files: 51; manifest mismatches: 0
+Security scan: no forbidden path, credential pattern, symlink or unsafe ZIP path
+Python: 3.12.0; direct dependencies match pinned versions; pip check: PASS
+Matrix: formal NV03 36 NOT_RUN; G3 variants 3 NOT_RUN; offline pytest 67 PASS_OFFLINE
+Extracted ZIP pytest: 67 passed, exit 0
+Extracted ZIP demo: MOCK ONLY, exit 0
+No Docker, PostgreSQL or external API used.

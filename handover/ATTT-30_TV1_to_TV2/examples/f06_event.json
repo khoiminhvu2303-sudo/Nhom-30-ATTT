@@ -1,0 +1,8 @@
+{
+  "attempt_id": "3570468d-ef17-4d46-9b2d-fb4572aef4f9",
+  "event_type": "GATEWAY_ACCEPTED",
+  "object_ref": "HD001",
+  "outcome": "ALLOW",
+  "reason_code": "OK",
+  "correlation_id": null
+}

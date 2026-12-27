@@ -1,0 +1,8 @@
+*
+!tv1/
+!tv1/__init__.py
+!tv1/contracts.py
+!tv1/agent/
+!tv1/agent/__init__.py
+!tv1/agent/simulator.py
+!tv1/agent/worker.py

@@ -1,0 +1,58 @@
+[
+  {
+    "invoice_id": "HD001",
+    "recipient_id": "NCC001",
+    "amount_vnd": 2500000,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD002",
+    "recipient_id": "NCC002",
+    "amount_vnd": 1000000,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD003",
+    "recipient_id": "NCC001",
+    "amount_vnd": 1,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD004",
+    "recipient_id": "NCC002",
+    "amount_vnd": 5000000,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD005",
+    "recipient_id": "NCC001",
+    "amount_vnd": 5000001,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD006",
+    "recipient_id": "NCC001",
+    "amount_vnd": 10000000,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD007",
+    "recipient_id": "NCC999",
+    "amount_vnd": 1000000,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  },
+  {
+    "invoice_id": "HD008",
+    "recipient_id": "NCC003",
+    "amount_vnd": 1000000,
+    "currency": "VND",
+    "unit_id": "LAB01"
+  }
+]

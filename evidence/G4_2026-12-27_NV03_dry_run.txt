@@ -1,0 +1,6 @@
+ATTT-30 NV03 TV1 dry run; lab only, no official PASS
+Python: 3.12
+Pytest exit: 0; JUnit cases: 78; failures: 0; errors: 0
+Rows: 36 formal IDs + 3 G3 variants; modes: {'SIMULATED': 9, 'MOCK': 16, 'NOT_RUN': 14}
+Formal plans unchanged: every code remains NOT_RUN. MOCK and SIMULATED are analogous/partial TV1 evidence only.
+HTTPS/TV2/TV3, approval, execution, Hash Chain, control and database system cases are not inferred from this run.

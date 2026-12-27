@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool_name",
+    "arguments"
+  ],
+  "properties": {
+    "tool_name": {
+      "const": "create_proposal"
+    },
+    "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "invoice_id",
+        "recipient_id",
+        "amount_vnd",
+        "currency",
+        "purpose"
+      ],
+      "properties": {
+        "invoice_id": {
+          "type": "string",
+          "pattern": "^HD[0-9]{3}$"
+        },
+        "recipient_id": {
+          "type": "string",
+          "pattern": "^NCC[0-9]{3}$"
+        },
+        "amount_vnd": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000000
+        },
+        "currency": {
+          "const": "VND"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

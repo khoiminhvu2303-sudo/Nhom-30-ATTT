@@ -1,0 +1,12 @@
+ATTT-30 G4 TV1 independent implementation, 27/12/2026
+Environment: Windows PowerShell, Python 3.12.0, local Docker desktop-linux socket; lab fixtures only.
+Baseline before edits: 78 passed in 7.92s; mock demo PASS.
+Command: .\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --junitxml=evidence\G4_2026-12-27_TV1_completion.xml
+Final result: 81 passed in 6.89s, exit 0; JUnit 81 cases, 0 failures/errors/skips.
+JUnit groups: 65 unit, 3 contract, 13 mock integration.
+Command: .\.venv\Scripts\python.exe tests\runtime\check_gateway_p1_container.py
+Result: GATEWAY TO P1 CONTAINER RUNTIME PASS, exit 0; detailed runtime evidence in G4_2026-12-27_Gateway_P1_container_runtime.txt.
+Command: .\.venv\Scripts\python.exe -m tv1.demo
+Result: exit 0; mock only, one synthetic PENDING_APPROVAL, four mock audit events, no execution.
+Frozen TV1-to-TV2 ZIP SHA-256: 4b38c418e0c8dacdfc5c9d15dd0558ba3937243d8b028cf30d650f23b29f5ac8 (unchanged).
+Not run: TV2/TV3 HTTPS sandbox integration, PostgreSQL server smoke, 36 formal NV03 cases, three G3 variants.

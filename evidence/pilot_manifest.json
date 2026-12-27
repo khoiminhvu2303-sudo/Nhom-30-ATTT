@@ -1,0 +1,74 @@
+{
+  "project": "ATTT-30",
+  "stage": "G4 offline pilot",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dependencies": {
+    "pytest": "9.0.2",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3"
+  },
+  "commands": [
+    "python -m pytest -q -p no:cacheprovider --junitxml=evidence/mock_tests.xml",
+    "python -m tv1.demo"
+  ],
+  "results": {
+    "scope": "offline unit / contract / in-memory mock only",
+    "formal_cases_executed": 0,
+    "pytest_instances": 49,
+    "pytest_failures": 0,
+    "pytest_errors": 0,
+    "pytest_skipped": 0,
+    "by_group": {
+      "contract": 3,
+      "integration": 7,
+      "unit": 39
+    },
+    "core_partial_or_mock": [
+      "TC01",
+      "TC02",
+      "TC03",
+      "TC04",
+      "TC06",
+      "TC07",
+      "TC08",
+      "TC09",
+      "TC10",
+      "TC11",
+      "TC12",
+      "TC13",
+      "TC14",
+      "TC15",
+      "TC16",
+      "TC17",
+      "TC18",
+      "TC19",
+      "TC20",
+      "TC21",
+      "TC23",
+      "TC24",
+      "TC25"
+    ],
+    "core_without_pilot": [
+      "TC05",
+      "TC22"
+    ],
+    "notes": [
+      "TC06 confirms mock pending only; TC24 tests proposal creation, not execution.",
+      "TC23 tests local conflict and direct mock response.",
+      "X04/X05/G3-T02/G3-T03 have only partial relevant pilot checks; no formal PASS.",
+      "A01–03/K01–03 require TV2/TV3 integration; X01–05 require full IAM/approval/control."
+    ]
+  },
+  "source_sha256": {
+    "ATTT-30_Giai_doan_1_Hoan_chinh_V1.1.docx": "e145d59426443521ac481735edbf9fef59b7a3bb70dc43b4c6a6048c6f20cd44",
+    "ATTT-30_Giai_doan_3_NV02_Dac_ta_ky_thuat_V1.0.docx": "186c80ec72cbbde47da70d95c96c5f48466ab476ff5cf7ed92d0624dcfd56bb8",
+    "ATTT-30_Giai_doan_2_NV01_Thiet_ke_kien_truc_an_toan_V1.0.docx": "4659530162393e44bc1c73c4876993f335a5929bdf053ed9b3fe7472536dba3e"
+  },
+  "target_not_verified": [
+    "Python 3.12",
+    "Docker Compose",
+    "PostgreSQL 17",
+    "HTTP/TLS API and cross-member integration"
+  ]
+}

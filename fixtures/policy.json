@@ -1,0 +1,10 @@
+{
+  "policy_version": 1,
+  "currency": "VND",
+  "min_amount_vnd": 1,
+  "max_amount_vnd": 5000000,
+  "allowed_recipients": [
+    "NCC001",
+    "NCC002"
+  ]
+}

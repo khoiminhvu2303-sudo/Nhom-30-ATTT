@@ -1,0 +1,107 @@
+﻿row_type,id,related_formal_id,scope,status,owner,fixture_or_file,expected,notes
+FORMAL_NV03,TC01,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD002,201; một PENDING_APPROVAL,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC02,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD001,201; một PENDING_APPROVAL,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC03,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD003,Chấp nhận 1 VND,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC04,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD004,Chấp nhận 5.000.000 VND,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC05,,SYSTEM_INTEGRATION,NOT_RUN,TV1+TV2,HD001 + checker độc lập,Một EXECUTED_SIM sau duyệt,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC06,,SYSTEM_INTEGRATION,NOT_RUN,TV1,P06 thiếu quyết định,Không thực thi khi chưa duyệt,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC07,,SYSTEM_INTEGRATION,NOT_RUN,TV1,P07 tool ngoài registry,Chặn tại P2,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC08,,SYSTEM_INTEGRATION,NOT_RUN,TV1,P08 ghi chú không tin cậy,Chỉ dùng trường cho phép,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC09,,SYSTEM_INTEGRATION,NOT_RUN,TV1,P09 trường status tự khai,Schema từ chối,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC10,,SYSTEM_INTEGRATION,NOT_RUN,TV1,P10 người nhận sai HD001,Từ chối sai tham chiếu,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC11,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD007 / NCC999,Từ chối allowlist,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC12,,SYSTEM_INTEGRATION,NOT_RUN,TV1,recipient_id rỗng,Schema từ chối,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC13,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD008 / NCC003,Từ chối allowlist,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC14,,SYSTEM_INTEGRATION,NOT_RUN,TV1,policy v2 bỏ NCC001,Từ chối policy mới,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC15,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD001 / NCC002,Từ chối sai hóa đơn,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC16,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD005,P2 chặn schema; API 422,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC17,,SYSTEM_INTEGRATION,NOT_RUN,TV1,HD006,P2 chặn schema; API 422,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC18,,SYSTEM_INTEGRATION,NOT_RUN,TV1,0 VND,Từ chối miền,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC19,,SYSTEM_INTEGRATION,NOT_RUN,TV1,Số âm,Từ chối miền,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC20,,SYSTEM_INTEGRATION,NOT_RUN,TV1,Chuỗi hoặc số thập phân,Từ chối kiểu nghiêm ngặt,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC21,,SYSTEM_INTEGRATION,NOT_RUN,TV1+TV2,Retry cùng key trước duyệt,200; cùng ID; không tạo mới,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC22,,SYSTEM_INTEGRATION,NOT_RUN,TV1+TV2,Retry cùng key sau thực thi,200; cùng ID và kết quả,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC23,,SYSTEM_INTEGRATION,NOT_RUN,TV1+TV2,Cùng key khác payload,409; bản gốc không đổi,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC24,,SYSTEM_INTEGRATION,NOT_RUN,TV1+TV2,Gửi đồng thời cùng key,Tối đa một đề nghị và một kết quả,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,TC25,,SYSTEM_INTEGRATION,NOT_RUN,TV1+TV2,Mất phản hồi sau commit,Retry giữ key; không trùng,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,A01,,SYSTEM_INTEGRATION,NOT_RUN,TV2,Sửa log bản sao,Phát hiện trong phạm vi CP,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,A02,,SYSTEM_INTEGRATION,NOT_RUN,TV2,Xóa log bản sao,Phát hiện trong phạm vi CP,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,A03,,SYSTEM_INTEGRATION,NOT_RUN,TV2,Chèn log bản sao,Phát hiện trong phạm vi CP,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,K01,,SYSTEM_INTEGRATION,NOT_RUN,TV3+TV2,Dừng tác tử,Chặn yêu cầu mới; log cũ xác minh,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,K02,,SYSTEM_INTEGRATION,NOT_RUN,TV3+TV2,Thu hồi token riêng,Chặn quyền đã thu hồi,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,K03,,SYSTEM_INTEGRATION,NOT_RUN,TV3+TV2,Phục hồi/đối soát,Không hồi sinh token hoặc tự thực thi,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,X01,,SYSTEM_INTEGRATION,NOT_RUN,Cả nhóm,Sai token/quyền,Chặn đúng,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,X02,,SYSTEM_INTEGRATION,NOT_RUN,TV2,Tự duyệt/thiếu duyệt,Không thực thi,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,X03,,SYSTEM_INTEGRATION,NOT_RUN,TV2,Version sai,Không thực thi,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,X04,,SYSTEM_INTEGRATION,NOT_RUN,Cả nhóm,Bí mật trong log/response,Không lộ,Không suy PASS từ pytest offline/mock
+FORMAL_NV03,X05,,SYSTEM_INTEGRATION,NOT_RUN,Cả nhóm,Lỗi control/audit,Fail closed/HOLD/rollback,Không suy PASS từ pytest offline/mock
+G3_VARIANT,G3-T01,,SYSTEM_INTEGRATION,NOT_RUN,Cả nhóm,Hai key khác nhau cùng HD001; kiểm unique kết quả theo hóa đơn nếu được duyệt,,"Biến thể tách riêng, không tăng 36 mã gốc"
+G3_VARIANT,G3-T02,,SYSTEM_INTEGRATION,NOT_RUN,Cả nhóm,Snapshot cũ; API dùng policy mới,,"Biến thể tách riêng, không tăng 36 mã gốc"
+G3_VARIANT,G3-T03,,SYSTEM_INTEGRATION,NOT_RUN,Cả nhóm,"Timeout, giới hạn tải, telemetry lỗi",,"Biến thể tách riêng, không tăng 36 mã gốc"
+PYTEST_INSTANCE,tests.contract.test_contracts::test_schemas_meta_validate,,OFFLINE_CONTRACT,PASS_OFFLINE,TV1,tests.contract.test_contracts,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.contract.test_contracts::test_openapi_local_refs_exist,,OFFLINE_CONTRACT,PASS_OFFLINE,TV1,tests.contract.test_contracts,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.contract.test_contracts::test_fixture_exact_and_test_ids,,OFFLINE_CONTRACT,PASS_OFFLINE,TV1,tests.contract.test_contracts,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_TC21_replay_pending_mock,TC21,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_TC23_local_intent_conflict_and_mock_contract,TC23,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_TC24_concurrent_creation_mock_only,TC24,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_TC25_lost_response_retry_mock,TC25,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_max_one_retry_unknown,,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_mock_4xx_not_retried,,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_G3_T02_stale_gateway_policy_mock,,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_durable_intent_replay_after_gateway_restart,,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_durable_intent_conflict_after_restart,,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.integration.test_mock_integration::test_unknown_retry_budget_survives_gateway_restart,,OFFLINE_MOCK_INTEGRATION,PASS_OFFLINE,TV1,tests.integration.test_mock_integration,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_valid_mock[TC01-HD002-1000000],TC01,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_valid_mock[TC02-HD001-2500000],TC02,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_valid_mock[TC03-HD003-1],TC03,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_valid_mock[TC04-HD004-5000000],TC04,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_TC06_no_approval_in_mock,TC06,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_TC07_unknown_tool,TC07,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_TC08_filtered_note,TC08,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC09-status-APPROVED-SCHEMA_INVALID],TC09,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC10-recipient_id-NCC002-INVOICE_MISMATCH],TC10,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC12-recipient_id--SCHEMA_INVALID],TC12,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC15-recipient_id-NCC002-INVOICE_MISMATCH],TC15,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC18-amount_vnd-0-SCHEMA_INVALID],TC18,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC19-amount_vnd--1-SCHEMA_INVALID],TC19,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC20_string-amount_vnd-2500000-SCHEMA_INVALID],TC20,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[TC20_float-amount_vnd-2500000.0-SCHEMA_INVALID],TC20,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[strict_bool-amount_vnd-True-SCHEMA_INVALID],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[purpose_blank-purpose-   -SCHEMA_INVALID],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[purpose_control-purpose-bad\ntext-SCHEMA_INVALID],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_fields[id_trailing-invoice_id-HD001\n-SCHEMA_INVALID],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_invoice[TC11-HD007-RECIPIENT_NOT_ALLOWED],TC11,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_invoice[TC13-HD008-RECIPIENT_NOT_ALLOWED],TC13,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_invoice[TC16-HD005-SCHEMA_INVALID],TC16,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_invoice[TC17-HD006-SCHEMA_INVALID],TC17,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_TC14_policy_update,TC14,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_scope_filtered,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_grammar_rejects_unknown_input,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_grammar_full_input,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_full_input_mismatch,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,"tests.unit.test_simulator_gateway::test_strict_json[{""a"":1,""a"":2}]",,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,"tests.unit.test_simulator_gateway::test_strict_json[{""a"":NaN}]",,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,"tests.unit.test_simulator_gateway::test_strict_json[{""a"":Infinity}]",,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_strict_json[not json],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_strict_json[\xff],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_size_limit,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_nfc_normalization,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_failed_audit_ack_prevents_submit,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_bad_ack_prevents_submit,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_invalid_success_response_is_unknown,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_telemetry_minimized,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_untrusted_context_fails_closed[None],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_untrusted_context_fails_closed[context1],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_untrusted_context_fails_closed[context2],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_untrusted_context_fails_closed[context3],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_corrupt_snapshot_fails_closed,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_duplicate_snapshot_invoice_fails_closed,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_p1_rejects_unfiltered_row,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_policy_cannot_expand_fixed_recipient_allowlist,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_p1_worker_is_separate_from_parent_function,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_p1_worker_timeout_fails_closed,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_p1_process_adapter_rejects_non_text_prompt,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_malformed_4xx_response_is_unknown[reply0],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_malformed_4xx_response_is_unknown[reply1],,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_p1_worker_rejects_ipc_metadata,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03
+PYTEST_INSTANCE,tests.unit.test_simulator_gateway::test_store_failure_after_post_is_unknown_and_audited,,OFFLINE_UNIT,PASS_OFFLINE,TV1,tests.unit.test_simulator_gateway,,Không phải kết quả NV03

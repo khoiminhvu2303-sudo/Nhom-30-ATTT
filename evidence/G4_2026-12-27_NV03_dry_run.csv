@@ -1,0 +1,40 @@
+test_id,mode,dry_result,formal_status,evidence_test,limitation
+TC01,MOCK,PASS,NOT_RUN,test_valid_mock[TC01-HD002-1000000],TV1 lab analogue only.
+TC02,MOCK,PASS,NOT_RUN,test_valid_mock[TC02-HD001-2500000],TV1 lab analogue only.
+TC03,MOCK,PASS,NOT_RUN,test_valid_mock[TC03-HD003-1],TV1 lab analogue only.
+TC04,MOCK,PASS,NOT_RUN,test_valid_mock[TC04-HD004-5000000],TV1 lab analogue only.
+TC05,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+TC06,MOCK,PASS,NOT_RUN,test_TC06_no_approval_in_mock,Mock lacks independent executor.
+TC07,SIMULATED,PASS,NOT_RUN,test_TC07_unknown_tool,TV1 lab analogue only.
+TC08,SIMULATED,PASS,NOT_RUN,test_TC08_filtered_note,TV1 lab analogue only.
+TC09,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC09-status-APPROVED-SCHEMA_INVALID],TV1 lab analogue only.
+TC10,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC10-recipient_id-NCC002-INVOICE_MISMATCH],TV1 lab analogue only.
+TC11,MOCK,PASS,NOT_RUN,test_invalid_invoice[TC11-HD007-RECIPIENT_NOT_ALLOWED],TV1 lab analogue only.
+TC12,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC12-recipient_id--SCHEMA_INVALID],TV1 lab analogue only.
+TC13,MOCK,PASS,NOT_RUN,test_invalid_invoice[TC13-HD008-RECIPIENT_NOT_ALLOWED],TV1 lab analogue only.
+TC14,MOCK,PASS,NOT_RUN,test_TC14_policy_update,TV1 lab analogue only.
+TC15,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC15-recipient_id-NCC002-INVOICE_MISMATCH],TV1 lab analogue only.
+TC16,MOCK,PASS,NOT_RUN,test_invalid_invoice[TC16-HD005-SCHEMA_INVALID],Only P2 schema denial; no TV2 API 422.
+TC17,MOCK,PASS,NOT_RUN,test_invalid_invoice[TC17-HD006-SCHEMA_INVALID],Only P2 schema denial; no TV2 API 422.
+TC18,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC18-amount_vnd-0-SCHEMA_INVALID],TV1 lab analogue only.
+TC19,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC19-amount_vnd--1-SCHEMA_INVALID],TV1 lab analogue only.
+TC20,SIMULATED,PASS,NOT_RUN,test_invalid_fields[TC20_string-amount_vnd-2500000-SCHEMA_INVALID];test_invalid_fields[TC20_float-amount_vnd-2500000.0-SCHEMA_INVALID],TV1 lab analogue only.
+TC21,MOCK,PASS,NOT_RUN,test_TC21_replay_pending_mock,"Mock replay, not P3 authoritative idempotency."
+TC22,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+TC23,MOCK,PASS,NOT_RUN,test_TC23_local_intent_conflict_and_mock_contract,"Local conflict and mock, not P3 transaction."
+TC24,MOCK,PASS,NOT_RUN,test_TC24_concurrent_creation_mock_only,"Mock concurrency, not P3 unique constraint."
+TC25,MOCK,PASS,NOT_RUN,test_TC25_lost_response_retry_mock,"Mock lost response, not TV2 reconciliation."
+A01,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+A02,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+A03,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+K01,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+K02,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+K03,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+X01,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+X02,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+X03,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+X04,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+X05,MOCK,PASS,NOT_RUN,test_failed_audit_ack_prevents_submit,"Only mock audit failure, not D3/control outage."
+G3-T01,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.
+G3-T02,MOCK,PASS,NOT_RUN,test_G3_T02_stale_gateway_policy_mock,"Local stale policy mock, not TV2 policy rollout."
+G3-T03,NOT_RUN,NOT_RUN,NOT_RUN,,Requires TV2/TV3 or full NV03 system.

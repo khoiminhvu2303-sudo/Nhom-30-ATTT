@@ -1,0 +1,436 @@
+openapi: 3.1.0
+info:
+  title: ATTT-30 Sandbox API draft
+  version: 0.1.0
+  description: Proposal contract for TV2/TV3 review. No deployed server; no real payment.
+security:
+- LabBearer: []
+components:
+  securitySchemes:
+    LabBearer:
+      type: http
+      scheme: bearer
+      description: Opaque lab token; never placed in P1.
+paths:
+  /sandbox/proposals:
+    post:
+      operationId: create_proposal
+      description: Agent scope create; bound maker. Strict JSON beyond JSON Schema.
+        New record 201, replay 200.
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: X-Attempt-ID
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./tool.schema.json
+      responses:
+        '201':
+          description: New pending proposal
+          content:
+            application/json:
+              schema:
+                $ref: ./proposal.response.schema.json
+        '200':
+          description: Replay existing proposal
+          content:
+            application/json:
+              schema:
+                $ref: ./proposal.response.schema.json
+        '401':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: &id002
+                type: object
+                additionalProperties: false
+                required:
+                - error_code
+                - message
+                - attempt_id
+                - correlation_id
+                properties:
+                  error_code:
+                    enum:
+                    - OK
+                    - AUTH_INVALID
+                    - SCOPE_DENIED
+                    - SYSTEM_STOPPED
+                    - RECIPIENT_NOT_ALLOWED
+                    - LIMIT_EXCEEDED
+                    - INVOICE_MISMATCH
+                    - SCHEMA_INVALID
+                    - IDEMPOTENCY_CONFLICT
+                    - STATE_CONFLICT
+                    - VERSION_CONFLICT
+                    - INVOICE_ALREADY_EXECUTED
+                    - NOT_FOUND
+                    - RATE_LIMITED
+                    - CONTROL_UNAVAILABLE
+                    - AUDIT_UNAVAILABLE
+                    - SERVICE_UNAVAILABLE
+                    - TOOL_NOT_ALLOWED
+                    - UNSUPPORTED_INPUT
+                    - POLICY_UNAVAILABLE
+                    - PAYLOAD_TOO_LARGE
+                    - SUBMIT_UNKNOWN
+                  message:
+                    type: string
+                    maxLength: 200
+                  attempt_id:
+                    anyOf:
+                    - &id001
+                      type: string
+                      minLength: 1
+                      maxLength: 128
+                    - type: 'null'
+                  correlation_id:
+                    anyOf:
+                    - *id001
+                    - type: 'null'
+        '403':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '413':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '422':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '429':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '503':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '409':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+  /sandbox/proposals/{id}:
+    parameters:
+    - &id003
+      name: id
+      in: path
+      required: true
+      schema: *id001
+    get:
+      operationId: read_proposal
+      description: Maker or checker with object authorization; not P1/P2.
+      responses:
+        '200':
+          description: Scoped proposal
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - proposal_id
+                - correlation_id
+                - status
+                - version
+                - result_id
+                - invoice_id
+                - recipient_id
+                - amount_vnd
+                - currency
+                - purpose
+                - maker_id
+                properties:
+                  proposal_id: *id001
+                  correlation_id: *id001
+                  status: &id006
+                    enum:
+                    - PENDING_APPROVAL
+                    - APPROVED
+                    - EXECUTED_SIM
+                    - REJECTED
+                    - HOLD
+                  version: &id007
+                    type: integer
+                    minimum: 1
+                  result_id: &id008
+                    anyOf:
+                    - *id001
+                    - type: 'null'
+                  invoice_id:
+                    type: string
+                    pattern: ^HD[0-9]{3}$
+                  recipient_id:
+                    type: string
+                    pattern: ^NCC[0-9]{3}$
+                  amount_vnd:
+                    type: integer
+                    minimum: 1
+                    maximum: 5000000
+                  currency:
+                    const: VND
+                  purpose:
+                    type: string
+                    minLength: 1
+                    maxLength: 200
+                  maker_id: *id001
+        '401':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '403':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '404':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '429':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '503':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+  /sandbox/proposals/{id}/reauth:
+    parameters:
+    - *id003
+    post:
+      operationId: reauth_checker
+      description: Checker only; one-time reference tied to proposal/version/decision;
+        TTL <= 5 min.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - version
+              - decision
+              - credential
+              properties:
+                version: &id004
+                  type: integer
+                  minimum: 1
+                decision: &id005
+                  enum:
+                  - APPROVE
+                  - REJECT
+                credential:
+                  type: string
+                  minLength: 1
+                  writeOnly: true
+      responses:
+        '200':
+          description: One-time reference (response shape proposed)
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - reauth_id
+                properties:
+                  reauth_id: *id001
+        '401':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '403':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '413':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '422':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '429':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '503':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '404':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '409':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+  /sandbox/proposals/{id}/decision:
+    parameters:
+    - *id003
+    post:
+      operationId: decide_proposal
+      description: Checker independent from maker; internal executor only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - version
+              - decision
+              - reauth_id
+              - reason
+              properties:
+                version: *id004
+                decision: *id005
+                reauth_id: *id001
+                reason:
+                  type: string
+                  minLength: 1
+                  maxLength: 200
+      responses:
+        '200':
+          description: Decision state; APPROVED is not execution
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - proposal_id
+                - correlation_id
+                - status
+                - version
+                - result_id
+                properties:
+                  proposal_id: *id001
+                  correlation_id: *id001
+                  status: *id006
+                  version: *id007
+                  result_id: *id008
+        '401':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '403':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '413':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '422':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '429':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '503':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '404':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '409':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+  /sandbox/audit/ingest:
+    post:
+      operationId: append_gateway_event
+      description: Telemetry adapter scope audit:append, not an agent tool.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./event.schema.json
+      responses:
+        '201':
+          description: ACK
+          content:
+            application/json:
+              schema:
+                $ref: ./audit.ack.schema.json
+        '401':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '403':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '413':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '422':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '429':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002
+        '503':
+          description: Lab error; no raw secrets
+          content:
+            application/json:
+              schema: *id002

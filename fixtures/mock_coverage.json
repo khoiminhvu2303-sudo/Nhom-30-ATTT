@@ -1,0 +1,48 @@
+{
+  "scope": "offline unit / contract / in-memory mock only",
+  "formal_cases_executed": 0,
+  "pytest_instances": 49,
+  "pytest_failures": 0,
+  "pytest_errors": 0,
+  "pytest_skipped": 0,
+  "by_group": {
+    "contract": 3,
+    "integration": 7,
+    "unit": 39
+  },
+  "core_partial_or_mock": [
+    "TC01",
+    "TC02",
+    "TC03",
+    "TC04",
+    "TC06",
+    "TC07",
+    "TC08",
+    "TC09",
+    "TC10",
+    "TC11",
+    "TC12",
+    "TC13",
+    "TC14",
+    "TC15",
+    "TC16",
+    "TC17",
+    "TC18",
+    "TC19",
+    "TC20",
+    "TC21",
+    "TC23",
+    "TC24",
+    "TC25"
+  ],
+  "core_without_pilot": [
+    "TC05",
+    "TC22"
+  ],
+  "notes": [
+    "TC06 confirms mock pending only; TC24 tests proposal creation, not execution.",
+    "TC23 tests local conflict and direct mock response.",
+    "X04/X05/G3-T02/G3-T03 have only partial relevant pilot checks; no formal PASS.",
+    "A01–03/K01–03 require TV2/TV3 integration; X01–05 require full IAM/approval/control."
+  ]
+}
