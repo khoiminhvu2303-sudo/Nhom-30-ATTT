@@ -1,2 +1,0 @@
-# Isolated DB smoke client; keep separate from the offline TV1 pilot dependencies.
-psycopg[binary]==3.2.10
